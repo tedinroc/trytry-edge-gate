@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TryTry — Deterministic Pre-Flight Policy Firewall for AI Agents &amp; MCP</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#e2e2e6",
+            "on-secondary-fixed": "#1a1c1f",
+            "drafting-canvas": "#F5F3EE",
+            "surface-variant": "#e4e2dd",
+            "secondary-fixed-dim": "#c6c6ca",
+            "background": "#fbf9f4",
+            "outline-variant": "#e1bfb9",
+            "on-surface-variant": "#59413d",
+            "surface-dim": "#dcdad5",
+            "hairline-rule": "#D8D3C8",
+            "inverse-primary": "#ffb4a7",
+            "architectural-pewter": "#596069",
+            "surface-bright": "#fbf9f4",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#151c24",
+            "on-background": "#1b1c19",
+            "stone-tint": "#EAE6DD",
+            "surface-container-highest": "#e4e2dd",
+            "inverse-surface": "#30312e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#8d1408",
+            "obsidian-ink": "#15171A",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#45474a",
+            "signal-vermilion": "#C43D2B",
+            "on-secondary-container": "#616266",
+            "tertiary-fixed-dim": "#c0c7d1",
+            "outline": "#8d706c",
+            "primary-fixed-dim": "#ffb4a7",
+            "surface-container": "#f0eee9",
+            "surface-container-high": "#eae8e3",
+            "tertiary": "#4f565f",
+            "on-error": "#ffffff",
+            "surface-container-low": "#f5f3ee",
+            "surface-tint": "#b02e1e",
+            "primary-container": "#c43d2b",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#ffece9",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#404750",
+            "secondary": "#5d5e62",
+            "error-container": "#ffdad6",
+            "secondary-container": "#dfdfe3",
+            "on-tertiary-container": "#ebf1fc",
+            "archival-white": "#FFFFFF",
+            "primary-fixed": "#ffdad4",
+            "surface": "#fbf9f4",
+            "on-primary-fixed": "#400100",
+            "tertiary-container": "#676e77",
+            "tertiary-fixed": "#dce3ee",
+            "primary": "#a22416",
+            "on-surface": "#1b1c19",
+            "inverse-on-surface": "#f2f1ec"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": [
+              "Instrument Serif"
+            ],
+            "label-mono": [
+              "JetBrains Mono"
+            ],
+            "label-ui": [
+              "Outfit"
+            ],
+            "headline-lg": [
+              "Instrument Serif"
+            ],
+            "headline-display": [
+              "Instrument Serif"
+            ],
+            "body-lg": [
+              "Outfit"
+            ],
+            "headline-md": [
+              "Instrument Serif"
+            ],
+            "body-md": [
+              "Outfit"
+            ],
+            "body-sm": [
+              "Outfit"
+            ]
+          },
+          "fontSize": {
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "1.3",
+                "fontWeight": "400"
+              }
+            ],
+            "label-mono": [
+              "13px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "400"
+              }
+            ],
+            "label-ui": [
+              "12px",
+              {
+                "lineHeight": "1.4",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-display": [
+              "56px",
+              {
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "1.6",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "32px",
+              {
+                "lineHeight": "1.25",
+                "letterSpacing": "-0.025em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "1.6",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-drafting-canvas text-obsidian-ink font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 1. Header -->
+<header class="sticky top-0 z-50 w-full bg-surface border-b border-hairline-rule">
+<div class="flex justify-between items-center w-full max-w-[1320px] mx-auto px-6 md:px-8 py-4">
+<a class="flex items-center gap-3 group" href="#">
+<span class="inline-flex items-center justify-center w-8 h-8 border border-obsidian-ink bg-archival-white font-label-mono text-label-mono font-medium text-obsidian-ink tracking-tight">
+          TT
+        </span>
+<span class="font-label-mono text-label-mono font-medium tracking-tight text-obsidian-ink">
+          TryTry
+        </span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#capabilities">Capabilities</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#architecture">Architecture</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#pricing">Pricing</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#infrastructure">Docs</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#colophon">Changelog</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-signal-vermilion text-on-primary font-label-ui text-label-ui hover:bg-primary active:-translate-y-px transition-all duration-150" href="#console-specimen">
+          Open Console
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Asymmetric 7:5 Split Hero Section -->
+<section class="w-full max-w-[1320px] mx-auto px-6 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<!-- Left Column (7 cols) -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="inline-flex items-center gap-2.5 mb-6">
+<span class="w-2 h-2 rounded-full bg-signal-vermilion"></span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">
+              Edge Policy Firewall for AI Agents &amp; MCP — Production v1.2.0
+            </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-display md:text-headline-display text-obsidian-ink mb-6">
+            Try every AI agent action before it touches production.
+          </h1>
+<p class="font-body-lg text-body-lg text-architectural-pewter max-w-2xl mb-8">
+            TryTry enforces deterministic pre-flight policy checks outside the LLM context window on Cloudflare Workers. High-risk tool calls pause at human approval gates, while every decision emits a server-signed HMAC-SHA256 receipt.
+          </p>
+<div class="flex flex-wrap items-center gap-6 mb-12">
+<a class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-signal-vermilion text-on-primary font-label-ui text-label-ui hover:bg-primary active:-translate-y-px transition-all duration-150" href="#console-specimen">
+              Launch Live Console
+            </a>
+<a class="inline-flex items-center gap-1.5 font-label-ui text-label-ui text-obsidian-ink border-b border-obsidian-ink pb-0.5 hover:text-signal-vermilion hover:border-signal-vermilion transition-colors duration-150" href="#infrastructure">
+              Read API Docs
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Hairline Divider + 4 Factual Specifications -->
+<div class="border-t border-hairline-rule pt-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
+<div>
+<div class="font-label-ui text-label-ui text-architectural-pewter mb-1">Runtime</div>
+<div class="font-label-mono text-label-mono text-obsidian-ink">Cloudflare Workers</div>
+</div>
+<div>
+<div class="font-label-ui text-label-ui text-architectural-pewter mb-1">Storage</div>
+<div class="font-label-mono text-label-mono text-obsidian-ink">Workers KV</div>
+</div>
+<div>
+<div class="font-label-ui text-label-ui text-architectural-pewter mb-1">Protocol</div>
+<div class="font-label-mono text-label-mono text-obsidian-ink">REST &amp; MCP 2025-03</div>
+</div>
+<div>
+<div class="font-label-ui text-label-ui text-architectural-pewter mb-1">Receipts</div>
+<div class="font-label-mono text-label-mono text-obsidian-ink">Keyed HMAC-SHA256</div>
+</div>
+</div>
+</div>
+<!-- Right Column (5 cols) -->
+<div class="lg:col-span-5" id="console-specimen">
+<div class="bg-archival-white border border-hairline-rule rounded-lg overflow-hidden">
+<!-- Specimen Header -->
+<div class="flex items-center justify-between px-5 py-3 border-b border-hairline-rule bg-surface">
+<span class="font-label-mono text-label-mono text-architectural-pewter">SPECIMEN // PRE-FLIGHT EVALUATE</span>
+<span class="font-label-mono text-label-mono text-obsidian-ink">POST /api/v1/evaluate</span>
+</div>
+<!-- Request Block -->
+<div class="p-5 border-b border-hairline-rule bg-archival-white">
+<div class="font-label-ui text-label-ui text-architectural-pewter mb-2">Reproducible Request</div>
+<pre class="font-label-mono text-label-mono text-obsidian-ink overflow-x-auto leading-relaxed"><code>curl -s -X POST https://trytry.net/api/v1/evaluate \
+  -H "Authorization: Bearer tt_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tool": "postgres.execute_sql",
+    "arguments": {
+      "query": "DROP TABLE customer_sessions;"
+    },
+    "actor": "agent_billing_v4"
+  }'</code></pre>
+</div>
+<!-- Verdict Readout -->
+<div class="p-5 bg-surface-container-low">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-ui text-label-ui text-architectural-pewter">Structured Verdict</span>
+<span class="inline-block px-2.5 py-1 border border-obsidian-ink bg-primary-fixed text-on-primary-fixed-variant font-label-mono text-label-mono font-medium">
+                  REQUIRE_APPROVAL
+                </span>
+</div>
+<div class="space-y-2.5 font-label-mono text-label-mono">
+<div class="flex justify-between items-baseline border-b border-hairline-rule pb-2">
+<span class="text-architectural-pewter">approval_ticket</span>
+<span class="text-obsidian-ink">apr_6adfd9c78291ff</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-hairline-rule pb-2">
+<span class="text-architectural-pewter">matched_rule</span>
+<span class="text-signal-vermilion font-medium">RULE-ACT-003</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-hairline-rule pb-2">
+<span class="text-architectural-pewter">receipt_format</span>
+<span class="text-obsidian-ink">trytry.receipt.v2</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-architectural-pewter">hmac_sha256</span>
+<span class="text-obsidian-ink truncate max-w-[200px]">9f8e7d6c5b4a3210...e4a1</span>
+</div>
+</div>
+</div>
+<!-- Plate Footer -->
+<div class="flex items-center justify-between px-5 py-3 border-t border-hairline-rule bg-archival-white">
+<span class="font-label-mono text-label-mono text-architectural-pewter">HTTP 202 Accepted (Paused)</span>
+<a class="inline-flex items-center gap-1 font-label-ui text-label-ui text-signal-vermilion hover:text-primary transition-colors duration-150" href="#infrastructure">
+                Run in Console
+                <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Architectural Pipeline Schematic Band -->
+<section class="w-full bg-stone-tint border-y border-hairline-rule" id="architecture">
+<div class="max-w-[1320px] mx-auto px-6 md:px-8 py-14 md:py-16">
+<div class="mb-8">
+<span class="font-label-mono text-label-mono text-architectural-pewter">DETERMINISTIC REQUEST PATH</span>
+<h2 class="font-headline-md text-headline-md text-obsidian-ink mt-1">Three-stage pre-flight control plane</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 border border-hairline-rule bg-archival-white">
+<!-- Stage 01 -->
+<div class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-hairline-rule flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-mono text-label-mono text-signal-vermilion">STAGE 01</span>
+<span class="material-symbols-outlined text-architectural-pewter text-[20px]">input</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-2">Intercept</h3>
+<p class="font-body-sm text-body-sm text-architectural-pewter">
+                Agent or MCP runtime dispatches tool call payload to the edge firewall before any downstream execution occurs.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-hairline-rule font-label-mono text-label-mono text-obsidian-ink">
+              Agent / MCP Tool Call
+            </div>
+</div>
+<!-- Stage 02 -->
+<div class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-hairline-rule flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-mono text-label-mono text-signal-vermilion">STAGE 02</span>
+<span class="material-symbols-outlined text-architectural-pewter text-[20px]">shield</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-2">Deterministic Edge Gate</h3>
+<p class="font-body-sm text-body-sm text-architectural-pewter">
+                Stateless policy pack evaluates secrets, prompt-injection patterns, egress domains, and destructive mutations.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-hairline-rule font-label-mono text-label-mono text-obsidian-ink">
+              Cloudflare Workers Policy Pack
+            </div>
+</div>
+<!-- Stage 03 -->
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-mono text-label-mono text-signal-vermilion">STAGE 03</span>
+<span class="material-symbols-outlined text-architectural-pewter text-[20px]">verified</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-2">Human Countersign &amp; Proof</h3>
+<p class="font-body-sm text-body-sm text-architectural-pewter">
+                Operator issues APPROVE or VETO on queued tickets. Every verdict is persisted and signed with server-held keys.
+              </p>
+</div>
+<div class="mt-6 pt-4 border-t border-hairline-rule font-label-mono text-label-mono text-obsidian-ink">
+              KV + HMAC-SHA256 Receipt
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Asymmetric 2-Column Numbered Capabilities Ledger -->
+<section class="w-full max-w-[1320px] mx-auto px-6 md:px-8 py-16 md:py-24" id="capabilities">
+<div class="mb-12">
+<span class="font-label-mono text-label-mono text-architectural-pewter">CAPABILITIES LEDGER</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-obsidian-ink mt-1">
+          Deterministic enforcement outside the model
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+<!-- 01 -->
+<article class="border-t border-obsidian-ink pt-6">
+<div class="flex items-baseline justify-between mb-3">
+<span class="font-label-mono text-label-mono text-signal-vermilion">01</span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">RULE-SEC-001 · RULE-INJ-002</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-3">
+            Secret &amp; Prompt-Injection Blocking
+          </h3>
+<p class="font-body-md text-body-md text-architectural-pewter">
+            Inspects outbound arguments and file payloads to block <code class="font-label-mono text-label-mono text-obsidian-ink">.env</code> files, private keys, instruction overrides, and domain-prefix egress spoofing before they leave the runtime.
+          </p>
+</article>
+<!-- 02 -->
+<article class="border-t border-obsidian-ink pt-6">
+<div class="flex items-baseline justify-between mb-3">
+<span class="font-label-mono text-label-mono text-signal-vermilion">02</span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">RULE-ACT-003 · HTTP 409</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-3">
+            Human-in-the-Loop Approval Gate
+          </h3>
+<p class="font-body-md text-body-md text-architectural-pewter">
+            Pauses destructive mutations for explicit operator <code class="font-label-mono text-label-mono text-obsidian-ink">APPROVE</code> or <code class="font-label-mono text-label-mono text-obsidian-ink">VETO</code>. Hard <code class="font-label-mono text-label-mono text-obsidian-ink">BLOCK</code> verdicts return HTTP 409 and cannot be overridden.
+          </p>
+</article>
+<!-- 03 -->
+<article class="border-t border-hairline-rule pt-6">
+<div class="flex items-baseline justify-between mb-3">
+<span class="font-label-mono text-label-mono text-signal-vermilion">03</span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">trytry.receipt.v2</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-3">
+            Keyed HMAC-SHA256 Audit Receipts
+          </h3>
+<p class="font-body-md text-body-md text-architectural-pewter">
+            Every evaluation emits a <code class="font-label-mono text-label-mono text-obsidian-ink">trytry.receipt.v2</code> payload signed with server-held WebCrypto HMAC keys preventing offline forgery, verified via <code class="font-label-mono text-label-mono text-obsidian-ink">POST /api/v1/receipts/verify</code>.
+          </p>
+</article>
+<!-- 04 -->
+<article class="border-t border-hairline-rule pt-6">
+<div class="flex items-baseline justify-between mb-3">
+<span class="font-label-mono text-label-mono text-signal-vermilion">04</span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">JSON-RPC 2.0 · /api/v1/mcp</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-obsidian-ink mb-3">
+            Native Streamable HTTP MCP Endpoint
+          </h3>
+<p class="font-body-md text-body-md text-architectural-pewter">
+            Supports <code class="font-label-mono text-label-mono text-obsidian-ink">GET</code> discovery and JSON-RPC 2.0 <code class="font-label-mono text-label-mono text-obsidian-ink">POST</code> at <code class="font-label-mono text-label-mono text-obsidian-ink">/api/v1/mcp</code> for Claude Desktop, Cursor, and custom agent runtimes.
+          </p>
+</article>
+</div>
+</section>
+<!-- 5. Cloudflare-Native Infrastructure Band -->
+<section class="w-full bg-archival-white border-y border-hairline-rule" id="infrastructure">
+<div class="max-w-[1320px] mx-auto px-6 md:px-8 py-16 md:py-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left (5 cols) -->
+<div class="lg:col-span-5">
+<span class="font-label-mono text-label-mono text-architectural-pewter">INFRASTRUCTURE</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-obsidian-ink mt-1 mb-6">
+              Built natively on Cloudflare Workers
+            </h2>
+<p class="font-body-md text-body-md text-architectural-pewter mb-6">
+              TryTry executes at the edge with zero origin round-trips. Workspace authentication and approval tickets persist in Workers KV (<code class="font-label-mono text-label-mono text-obsidian-ink">TRYTRY_STORE</code>), while the operator console is served via Cloudflare Pages with strict Content Security Policy headers.
+            </p>
+<p class="font-body-sm text-body-sm text-architectural-pewter">
+              Team and Enterprise deployments extend the same control plane with Durable Objects, D1 ledgers, Queues for webhook dispatch, and R2 for 365-day signed compliance retention.
+            </p>
+</div>
+<!-- Right (7 cols): Architectural Endpoint Table -->
+<div class="lg:col-span-7">
+<div class="border border-hairline-rule rounded-lg overflow-hidden">
+<div class="px-5 py-3 bg-surface border-b border-hairline-rule flex justify-between items-center">
+<span class="font-label-mono text-label-mono text-obsidian-ink">LIVE API SURFACE</span>
+<span class="font-label-mono text-label-mono text-architectural-pewter">https://trytry.net</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-hairline-rule bg-drafting-canvas">
+<th class="py-3 px-4 font-label-ui text-label-ui text-architectural-pewter">Endpoint</th>
+<th class="py-3 px-4 font-label-ui text-label-ui text-architectural-pewter">Method</th>
+<th class="py-3 px-4 font-label-ui text-label-ui text-architectural-pewter">Function</th>
+</tr>
+</thead>
+<tbody class="font-label-mono text-label-mono divide-y divide-hairline-rule">
+<tr class="bg-archival-white">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/health</td>
+<td class="py-3 px-4 text-architectural-pewter">GET</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Edge isolate &amp; KV store liveness</td>
+</tr>
+<tr class="bg-stone-tint">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/policies</td>
+<td class="py-3 px-4 text-architectural-pewter">GET</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">List active deterministic policy packs</td>
+</tr>
+<tr class="bg-archival-white">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/evaluate</td>
+<td class="py-3 px-4 text-signal-vermilion">POST</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Pre-flight tool call evaluation &amp; receipt</td>
+</tr>
+<tr class="bg-stone-tint">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/approvals/:id</td>
+<td class="py-3 px-4 text-architectural-pewter">GET</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Inspect queued approval ticket state</td>
+</tr>
+<tr class="bg-archival-white">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/approvals/decide</td>
+<td class="py-3 px-4 text-signal-vermilion">POST</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Submit operator APPROVE or VETO</td>
+</tr>
+<tr class="bg-stone-tint">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/receipts/verify</td>
+<td class="py-3 px-4 text-signal-vermilion">POST</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Verify keyed HMAC-SHA256 signature</td>
+</tr>
+<tr class="bg-archival-white">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/workspaces</td>
+<td class="py-3 px-4 text-signal-vermilion">POST</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Provision sandbox workspace &amp; API key</td>
+</tr>
+<tr class="bg-stone-tint">
+<td class="py-3 px-4 text-obsidian-ink">/api/v1/mcp</td>
+<td class="py-3 px-4 text-architectural-pewter">GET / POST</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-architectural-pewter">Streamable HTTP MCP discovery &amp; RPC</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Architectural Horizontal Pricing Ledger Table -->
+<section class="w-full max-w-[1320px] mx-auto px-6 md:px-8 py-16 md:py-24" id="pricing">
+<div class="mb-10">
+<span class="font-label-mono text-label-mono text-architectural-pewter">COMMERCIAL LEDGER</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-obsidian-ink mt-1">
+          Transparent deployment tiers
+        </h2>
+</div>
+<div class="border-t border-b border-obsidian-ink divide-y divide-hairline-rule">
+<!-- Tier 1: Developer Sandbox -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-4 md:px-6 items-center bg-drafting-canvas">
+<div class="lg:col-span-3">
+<h3 class="font-headline-md text-headline-md text-obsidian-ink">Developer Sandbox</h3>
+<div class="font-label-mono text-label-mono text-architectural-pewter mt-1">$0 / month</div>
+</div>
+<div class="lg:col-span-6">
+<p class="font-body-md text-body-md text-architectural-pewter">
+              Self-serve KV-persisted sandbox API key, live REST &amp; MCP endpoints, 3 deterministic policy packs, and interactive console access.
+            </p>
+</div>
+<div class="lg:col-span-3 flex lg:justify-end">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-obsidian-ink text-obsidian-ink font-label-ui text-label-ui hover:bg-obsidian-ink hover:text-archival-white transition-colors duration-150" href="#console-specimen">
+              Create Sandbox Workspace
+            </a>
+</div>
+</div>
+<!-- Tier 2: Team Cloud (Subtly Highlighted) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-4 md:px-6 items-center bg-stone-tint">
+<div class="lg:col-span-3">
+<div class="flex items-center gap-2.5">
+<h3 class="font-headline-md text-headline-md text-obsidian-ink">Team Cloud</h3>
+<span class="px-2 py-0.5 border border-signal-vermilion text-signal-vermilion font-label-mono text-label-mono">RECOMMENDED</span>
+</div>
+<div class="font-label-mono text-label-mono text-obsidian-ink mt-1">$49 / seat / month</div>
+</div>
+<div class="lg:col-span-6">
+<p class="font-body-md text-body-md text-obsidian-ink">
+              Custom policy packs &amp; domain allowlists, multi-operator webhook approval queues, and searchable audit receipt ledger.
+            </p>
+</div>
+<div class="lg:col-span-3 flex lg:justify-end">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-signal-vermilion text-on-primary font-label-ui text-label-ui hover:bg-primary active:-translate-y-px transition-all duration-150" href="#console-specimen">
+              Start Team Onboarding
+            </a>
+</div>
+</div>
+<!-- Tier 3: Enterprise -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-4 md:px-6 items-center bg-drafting-canvas">
+<div class="lg:col-span-3">
+<h3 class="font-headline-md text-headline-md text-obsidian-ink">Enterprise</h3>
+<div class="font-label-mono text-label-mono text-architectural-pewter mt-1">Custom / annual</div>
+</div>
+<div class="lg:col-span-6">
+<p class="font-body-md text-body-md text-architectural-pewter">
+              Dedicated Cloudflare Worker isolate &amp; custom domain, SSO/SAML operator auth, and 365-day signed R2 compliance export archive.
+            </p>
+</div>
+<div class="lg:col-span-3 flex lg:justify-end">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-obsidian-ink text-obsidian-ink font-label-ui text-label-ui hover:bg-obsidian-ink hover:text-archival-white transition-colors duration-150" href="mailto:ted@trytry.net">
+              Contact Sales
+            </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Editorial Colophon & Footer -->
+<section class="w-full bg-archival-white border-t border-hairline-rule" id="colophon">
+<div class="max-w-[1320px] mx-auto px-6 md:px-8 py-14">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+<div>
+<span class="font-label-mono text-label-mono text-architectural-pewter">COLOPHON</span>
+<p class="font-headline-md text-headline-md text-obsidian-ink mt-2">
+            Founded 2026 in Hualien, Taiwan by Ted Chen.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-label-mono text-label-mono">
+<div class="border-t border-hairline-rule pt-3">
+<div class="text-architectural-pewter mb-1">Company</div>
+<div class="text-obsidian-ink">TryTry</div>
+</div>
+<div class="border-t border-hairline-rule pt-3">
+<div class="text-architectural-pewter mb-1">Email</div>
+<a class="text-obsidian-ink hover:text-signal-vermilion transition-colors" href="mailto:ted@trytry.net">ted@trytry.net</a>
+</div>
+<div class="border-t border-hairline-rule pt-3">
+<div class="text-architectural-pewter mb-1">Open-Core Repository</div>
+<a class="text-obsidian-ink hover:text-signal-vermilion transition-colors" href="https://github.com/tedinroc/trytry-edge-gate">github.com/tedinroc/trytry-edge-gate</a>
+</div>
+<div class="border-t border-hairline-rule pt-3">
+<div class="text-architectural-pewter mb-1">Live Health</div>
+<a class="text-obsidian-ink hover:text-signal-vermilion transition-colors" href="/api/v1/health">/api/v1/health</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="w-full bg-drafting-canvas border-t border-hairline-rule">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-[1320px] mx-auto px-6 md:px-8 py-10 gap-6">
+<div class="font-label-mono text-label-mono text-architectural-pewter">
+        © 2026 TryTry
+      </div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#console-specimen">Console</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#infrastructure">Docs</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#colophon">Changelog</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#">Privacy</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#">Terms</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="#">Security</a>
+<a class="font-label-ui text-label-ui text-architectural-pewter hover:text-obsidian-ink transition-colors duration-150" href="mailto:ted@trytry.net">ted@trytry.net</a>
+</nav>
+</div>
+</footer>
+</body></html>

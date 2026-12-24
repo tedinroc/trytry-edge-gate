@@ -15,14 +15,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span class="brand-mark brand-mark-outline" aria-hidden="true">TT</span>
         <span>TryTry</span>
       </a>
       <nav class="nav" aria-label="Primary">
@@ -37,44 +37,41 @@
     </div>
   </header>
 
-  <section class="page-hero">
+  <section class="workbench-head">
     <div class="container">
       <span class="kicker">Product Updates</span>
-      <h1>Changelog</h1>
-      <p>Engineering releases for the TryTry edge policy firewall, MCP server, and web console.</p>
+      <h1 class="section-h2">Changelog</h1>
+      <p class="workbench-sub">Engineering releases for the TryTry edge policy firewall, MCP server, and operator console.</p>
     </div>
   </section>
 
-  <main class="section">
-    <div class="container prose">
-      <div class="card">
-        <span class="badge badge-ok">v1.2.0 · December 24, 2026</span>
-        <h2>Keyed HMAC-SHA256 Receipts, KV Persistence &amp; Security Hardening</h2>
+  <main class="band">
+    <div class="container prose-wrap">
+      <article class="release-block">
+        <span class="stamp stamp-ok">v1.2.0 · December 24, 2026</span>
+        <h2>Keyed HMAC-SHA256 Receipts, KV Persistence &amp; Architectural Redesign</h2>
         <ul>
-          <li>Upgraded audit receipts (<code>trytry.receipt.v2</code>) from unkeyed digests to server-signed WebCrypto <code>HMAC-SHA256</code> signatures covering <code>receipt_id</code> and operator countersignatures, blocking offline forgery.</li>
-          <li>Added Cloudflare Workers KV persistence for provisioned sandbox workspaces, <code>X-TryTry-Key</code> authentication (returning <code>401</code> on invalid keys), and <code>GET /api/v1/approvals/:id</code> ticket state lookups.</li>
-          <li>Hardened policy engine against domain-prefix egress spoofing (strict URL hostname parsing), non-object argument payloads (<code>400</code>), unknown policy packs (<code>400</code>), and hard <code>BLOCK</code> override attempts (<code>409 Conflict</code>).</li>
-          <li>Enforced HTTPS on all API routes (<code>301</code> on GET/HEAD, <code>426 Upgrade Required</code> on plaintext POST) plus <code>HEAD</code> support and strict API CSP headers.</li>
+          <li>Upgraded audit receipts (<code>trytry.receipt.v2</code>) to server-signed WebCrypto <code>HMAC-SHA256</code> covering <code>receipt_id</code> and operator countersignatures, preventing offline forgery.</li>
+          <li>Bound Cloudflare Workers KV (<code>TRYTRY_STORE</code>) for sandbox workspaces, <code>X-TryTry-Key</code> authentication (<code>401</code> on unrecognized keys), and <code>GET /api/v1/approvals/:id</code> ticket state lookup.</li>
+          <li>Patched domain-prefix egress spoofing with strict URL hostname parsing, rejected non-object argument payloads (<code>400</code>) and unknown policy packs (<code>400</code>), and enforced <code>409 Conflict</code> against approving hard <code>BLOCK</code> verdicts.</li>
+          <li>Shipped daylight Swiss-architectural editorial website and upgraded interactive operator console with inline <code>Approve</code> / <code>Veto</code> controls.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="card mt-22">
-        <span class="badge badge-info">v1.1.0 · December 24, 2026</span>
+      <article class="release-block">
+        <span class="stamp">v1.1.0 · December 24, 2026</span>
         <h2>Initial Public Launch — Cloudflare Workers Edge Firewall &amp; MCP Server</h2>
         <ul>
           <li>Published open-core Cloudflare Workers runtime (<code>trytry-edge-gate</code>) with deterministic secret, prompt-injection, destructive-mutation, and egress rule packs.</li>
           <li>Deployed live interactive <a href="/console">Policy &amp; Approval Console</a> and Streamable HTTP MCP server (<code>/api/v1/mcp</code>, protocol <code>2025-03-26</code>) on <code>https://trytry.net</code> and <code>https://api.trytry.net</code>.</li>
         </ul>
-      </div>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">TT</span>
-        <span>© 2026 TryTry. All rights reserved.</span>
-      </div>
+      <span>© 2026 TryTry</span>
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/console">Console</a>

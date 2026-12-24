@@ -13,23 +13,24 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span class="brand-mark brand-mark-outline" aria-hidden="true">TT</span>
         <span>TryTry</span>
       </a>
-      <a href="/" class="btn btn-ghost">← Back to Home</a>
+      <a href="/" class="header-link">← Back to Home</a>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container prose">
-      <h1>Privacy Policy</h1>
+  <main class="band">
+    <div class="container prose-wrap">
+      <span class="kicker">Legal · Privacy</span>
+      <h1 class="section-h2">Privacy Policy</h1>
       <p class="mono">Effective Date: December 24, 2026 · Operator: TryTry (Hualien, Taiwan)</p>
 
       <h2>1. Scope &amp; Operator</h2>
@@ -37,24 +38,25 @@
 
       <h2>2. Zero-Secret-Retention Edge Evaluation</h2>
       <ul>
-        <li>Stateless evaluation endpoints (<code>/api/v1/evaluate</code>, <code>/api/v1/receipts/verify</code>, <code>/api/v1/mcp</code>) compute policy verdicts and SHA-256 hashes in volatile edge memory and do not store submitted tool arguments or credentials on disk.</li>
+        <li>Policy evaluation endpoints (<code>/api/v1/evaluate</code>, <code>/api/v1/receipts/verify</code>, <code>/api/v1/mcp</code>) compute verdicts and HMAC-SHA256 signatures in volatile edge memory and never store submitted credentials or raw secret arguments on disk.</li>
+        <li>Approval tickets persisted in Cloudflare Workers KV store only the canonical receipt metadata and SHA-256 argument digest, with automatic expiration (7–30 days).</li>
         <li>We do not embed third-party advertising pixels, behavioral tracking cookies, or cross-site analytics scripts.</li>
       </ul>
 
       <h2>3. Information You Voluntarily Provide</h2>
-      <p>When you provision a workspace, request Team Cloud onboarding, or email <a href="mailto:ted@trytry.net">ted@trytry.net</a>, we process your name, business email, and company name solely to deliver requested product access, technical support, and billing communications.</p>
+      <p>When you provision a sandbox workspace via <code>POST /api/v1/workspaces</code> or email <a href="mailto:ted@trytry.net">ted@trytry.net</a>, we store your team name, work email, and hashed sandbox API key solely to authenticate API requests and respond to onboarding or support inquiries.</p>
 
       <h2>4. Infrastructure Subprocessors</h2>
-      <p>TryTry uses Cloudflare, Inc. for DNS, CDN, Pages hosting, Workers execution, and DDoS/WAF network protection. Standard edge transport logs may be processed by Cloudflare solely for network reliability and security.</p>
+      <p>TryTry uses Cloudflare, Inc. for DNS, CDN, Pages hosting, Workers compute, Workers KV storage, and DDoS/WAF protection.</p>
 
       <h2>5. Data Rights &amp; Contact</h2>
-      <p>Under applicable privacy laws (including Taiwan's Personal Data Protection Act and GDPR where applicable), you may request access, correction, or deletion of your contact records at any time by emailing <a href="mailto:ted@trytry.net">ted@trytry.net</a>.</p>
+      <p>Under applicable privacy laws (including Taiwan's Personal Data Protection Act and GDPR where applicable), you may request access, correction, or deletion of your workspace or contact records at any time by emailing <a href="mailto:ted@trytry.net">ted@trytry.net</a>.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 TryTry. All rights reserved.</span>
+      <span>© 2026 TryTry</span>
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/terms">Terms of Service</a>
