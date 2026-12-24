@@ -1,0 +1,11 @@
+{
+  "name": "trytry-edge-gate",
+  "version": "1.1.0",
+  "private": false,
+  "type": "module",
+  "description": "TryTry — Deterministic Edge Policy Firewall & Human-Approval Control Plane for AI Agents & MCP on Cloudflare Workers",
+  "scripts": {
+    "test": "node --test tests/worker.test.mjs"
+  },
+  "license": "MIT"
+}

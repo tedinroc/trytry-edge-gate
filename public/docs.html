@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API &amp; MCP Documentation — TryTry</title>
+  <meta name="description" content="Complete REST API and Streamable HTTP MCP documentation for the TryTry edge policy firewall running on Cloudflare Workers." />
+  <link rel="canonical" href="https://trytry.net/docs" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta property="og:title" content="API &amp; MCP Documentation — TryTry" />
+  <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>TryTry</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/console">Console</a>
+        <a href="/docs" class="active">Docs</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/console" class="btn btn-primary">Open Console</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Developer Documentation</span>
+      <h1>REST API &amp; Streamable HTTP MCP Reference</h1>
+      <p>Base URL: <code>https://trytry.net/api/v1</code> (also accessible via <code>https://api.trytry.net/v1</code>). Every example below is live and directly reproducible with <code>curl</code>.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container prose">
+      <h2>1. Edge Health &amp; Telemetry</h2>
+      <p>Check service health, version, and responding Cloudflare edge data center (<code>edge_colo</code>).</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">GET https://trytry.net/api/v1/health</span>
+          <span class="badge badge-ok">200 OK</span>
+        </div>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/health</code></pre>
+      </div>
+
+      <h2>2. Evaluate an AI Agent Tool Call</h2>
+      <p>Evaluates a proposed tool invocation against a deterministic policy pack (<code>strict-b2b</code>, <code>standard-saas</code>, or <code>readonly-audit</code>) and returns <code>ALLOW</code>, <code>BLOCK</code>, or <code>REQUIRE_APPROVAL</code> alongside a canonical SHA-256 receipt.</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">POST https://trytry.net/api/v1/evaluate</span>
+          <span class="badge badge-ok">200 OK</span>
+        </div>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/evaluate \
+  -H "content-type: application/json" \
+  -d '{
+    "tool": "read_file",
+    "actor": "agent:support-bot",
+    "policy_pack": "strict-b2b",
+    "arguments": { "path": "/app/.env" }
+  }'</code></pre>
+      </div>
+
+      <h2>3. Human Operator Countersigning</h2>
+      <p>Countersign a paused <code>REQUIRE_APPROVAL</code> receipt with <code>APPROVE</code> or <code>VETO</code>, producing a cryptographically linked human decision record.</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">POST https://trytry.net/api/v1/approvals/decide</span>
+          <span class="badge badge-ok">200 OK</span>
+        </div>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/approvals/decide \
+  -H "content-type: application/json" \
+  -d '{
+    "receipt": { "...receipt object from /evaluate..." },
+    "action": "VETO",
+    "reviewer": "ops@company.com",
+    "reason": "Blocked during production freeze."
+  }'</code></pre>
+      </div>
+
+      <h2>4. Verify Receipt Integrity</h2>
+      <p>Recomputes the canonical WebCrypto SHA-256 digest of a policy receipt (and optional human countersignature) to verify zero tampering.</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">POST https://trytry.net/api/v1/receipts/verify</span>
+          <span class="badge badge-ok">200 OK</span>
+        </div>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/receipts/verify \
+  -H "content-type: application/json" \
+  -d '{ "receipt": { "...receipt object..." } }'</code></pre>
+      </div>
+
+      <h2>5. Streamable HTTP MCP Server</h2>
+      <p>Connect any MCP-compatible host (Claude Desktop, Cursor, or custom agent runtimes) using JSON-RPC 2.0 over HTTP <code>POST</code>, or inspect server capabilities via HTTP <code>GET</code>.</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">GET &amp; POST https://trytry.net/api/v1/mcp</span>
+          <span class="badge badge-info">MCP 2025-03-26</span>
+        </div>
+        <pre class="code-block"><code># Discover server tools via GET
+curl -sS https://trytry.net/api/v1/mcp
+
+# Invoke JSON-RPC 2.0 tools/list via POST
+curl -sS https://trytry.net/api/v1/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+      </div>
+
+      <h2>6. Provision a Sandbox Workspace</h2>
+      <p>Create a scoped developer sandbox workspace programmatically or via the <a href="/console">Live Console</a>.</p>
+      <div class="endpoint-box">
+        <div class="panel-header">
+          <span class="mono">POST https://trytry.net/api/v1/workspaces</span>
+          <span class="badge badge-ok">201 Created</span>
+        </div>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/workspaces \
+  -H "content-type: application/json" \
+  -d '{
+    "company_name": "Acme Engineering",
+    "work_email": "ops@acme.com",
+    "policy_pack": "strict-b2b"
+  }'</code></pre>
+      </div>
+
+      <h2>Support &amp; Open-Core Repository</h2>
+      <p>Inspect the Workers runtime and reproducible test suite at <a href="https://github.com/tedinroc/trytry-edge-gate" target="_blank" rel="noopener noreferrer">github.com/tedinroc/trytry-edge-gate</a>. For custom rule packs, dedicated Workers deployment, or enterprise security questionnaires, email <a href="mailto:ted@trytry.net">ted@trytry.net</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>© 2026 TryTry. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/console">Console</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:ted@trytry.net">ted@trytry.net</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Policy Console — TryTry</title>
+  <meta name="description" content="Interactive TryTry edge policy evaluator, human approval countersigning console, SHA-256 receipt verifier, and self-serve sandbox workspace provisioning." />
+  <link rel="canonical" href="https://trytry.net/console" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta property="og:title" content="Live Policy Console — TryTry" />
+  <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>TryTry</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/console" class="active">Console</a>
+        <a href="/docs">Docs</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/api/v1/health" class="btn btn-ghost">Edge Health JSON</a>
+        <a href="/docs" class="btn btn-primary">API Reference</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Interactive Edge Workbench</span>
+      <h1>TryTry Policy &amp; Approval Console</h1>
+      <p>Every action below executes live against our Cloudflare Workers edge API at <code>https://trytry.net/api/v1/*</code> with real WebCrypto SHA-256 audit receipts.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="evaluate">1. Policy Evaluator</button>
+        <button type="button" class="tab-btn" data-tab="approvals">2. Human Approval &amp; Receipt Verifier</button>
+        <button type="button" class="tab-btn" data-tab="workspace">3. Create Sandbox Workspace</button>
+      </div>
+
+      <section class="tab-panel active" data-panel="evaluate">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Inspect an Agent Tool Call</h3>
+            <p>Select a scenario preset or enter a custom MCP tool payload to evaluate live on Cloudflare Workers.</p>
+            <div class="preset-row">
+              <button type="button" class="btn btn-ghost btn-sm" data-preset="safe">Safe Read (ALLOW)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-preset="destructive">DB Delete (APPROVAL)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-preset="secret">.env Secret (BLOCK)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-preset="injection">Prompt Injection (BLOCK)</button>
+            </div>
+            <div class="field">
+              <label for="eval-tool">Tool Name</label>
+              <input id="eval-tool" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label for="eval-actor">Agent Actor ID</label>
+              <input id="eval-actor" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label for="eval-pack">Policy Pack</label>
+              <select id="eval-pack" class="select">
+                <option value="strict-b2b">strict-b2b (Strict B2B Enterprise)</option>
+                <option value="standard-saas">standard-saas (Standard SaaS Operations)</option>
+                <option value="readonly-audit">readonly-audit (Read-Only Audit Mode)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eval-args">Arguments (JSON)</label>
+              <textarea id="eval-args" class="textarea"></textarea>
+            </div>
+            <div class="action-row">
+              <button id="btn-run-eval" type="button" class="btn btn-primary">Evaluate at Edge</button>
+              <button id="btn-send-approve" type="button" class="btn btn-outline">Open in Approval / Verifier →</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="verdict-bar">
+              <span id="eval-meta" class="mono">POST /api/v1/evaluate</span>
+              <span id="eval-badge" class="badge badge-info">READY</span>
+            </div>
+            <pre id="eval-output" class="output-pre">Click "Evaluate at Edge" to execute a live Cloudflare Workers policy check and receive a signed SHA-256 audit receipt.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="approvals">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Countersign or Verify an Audit Receipt</h3>
+            <p>Countersign a paused <code>REQUIRE_APPROVAL</code> receipt as a human operator or run tamper detection via <code>POST /api/v1/receipts/verify</code>.</p>
+            <div class="field">
+              <label for="reviewer-email">Operator Email</label>
+              <input id="reviewer-email" class="input" type="email" value="ops@yourcompany.com" />
+            </div>
+            <div class="field">
+              <label for="reviewer-reason">Decision Note</label>
+              <input id="reviewer-reason" class="input" type="text" value="Verified scope and approved single-run execution." />
+            </div>
+            <div class="field">
+              <label for="receipt-json">Receipt JSON (auto-filled after Step 1)</label>
+              <textarea id="receipt-json" class="textarea" placeholder="Run an evaluation in Tab 1 first, or paste a receipt JSON object here."></textarea>
+            </div>
+            <div class="action-row">
+              <button id="btn-approve" type="button" class="btn btn-primary">Approve &amp; Countersign</button>
+              <button id="btn-veto" type="button" class="btn btn-danger">Veto Action</button>
+              <button id="btn-verify" type="button" class="btn btn-outline">Verify SHA-256</button>
+              <button id="btn-tamper" type="button" class="btn btn-ghost">Simulate Tamper</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="verdict-bar">
+              <span class="mono">POST /api/v1/approvals/decide &amp; /receipts/verify</span>
+              <span id="verify-badge" class="badge badge-info">STANDBY</span>
+            </div>
+            <pre id="verify-output" class="output-pre">Run an evaluation in Tab 1, then click Approve, Veto, Verify SHA-256, or Simulate Tamper to test live cryptographic receipt verification.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="workspace">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Provision a Developer Sandbox Workspace</h3>
+            <p>Generate a scoped sandbox workspace ID, API key, and ready-to-use MCP endpoint configuration via <code>POST /api/v1/workspaces</code>.</p>
+            <form id="workspace-form">
+              <div class="field">
+                <label for="ws-company">Company or Team Name</label>
+                <input id="ws-company" class="input" type="text" placeholder="Acme Engineering" required />
+              </div>
+              <div class="field">
+                <label for="ws-email">Work Email</label>
+                <input id="ws-email" class="input" type="email" placeholder="alex@acme.com" required />
+              </div>
+              <div class="field">
+                <label for="ws-pack">Default Policy Pack</label>
+                <select id="ws-pack" class="select">
+                  <option value="strict-b2b">strict-b2b</option>
+                  <option value="standard-saas">standard-saas</option>
+                  <option value="readonly-audit">readonly-audit</option>
+                </select>
+              </div>
+              <div class="action-row">
+                <button type="submit" class="btn btn-primary">Provision Sandbox Workspace</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="verdict-bar">
+              <span class="mono">POST /api/v1/workspaces</span>
+              <span id="workspace-badge" class="badge badge-info">READY</span>
+            </div>
+            <pre id="workspace-output" class="output-pre">Submit the form to provision an instant sandbox workspace ID and scoped key on our edge API.</pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>© 2026 TryTry. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/docs">Docs</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:ted@trytry.net">ted@trytry.net</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/app.js?v=2" defer></script>
+</body>
+</html>

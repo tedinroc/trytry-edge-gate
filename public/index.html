@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TryTry — Edge Policy Firewall &amp; Human Approval Gate for AI Agents &amp; MCP</title>
+  <meta name="description" content="Try every AI agent action in a deterministic edge gate before it touches production. TryTry delivers MCP policy enforcement, human approval queues, and SHA-256 audit receipts on Cloudflare Workers." />
+  <link rel="canonical" href="https://trytry.net/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TryTry" />
+  <meta property="og:title" content="TryTry — Edge Policy Firewall for AI Agents &amp; MCP" />
+  <meta property="og:description" content="Pre-flight MCP policy evaluation, human-in-the-loop approval gates, and verifiable SHA-256 audit receipts running globally on Cloudflare Workers." />
+  <meta property="og:url" content="https://trytry.net/" />
+  <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TryTry — Edge Policy Firewall for AI Agents &amp; MCP" />
+  <meta name="twitter:description" content="Try every AI agent action in a deterministic edge gate before it touches production." />
+  <meta name="twitter:image" content="https://trytry.net/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://trytry.net/#organization",
+        "name": "TryTry",
+        "url": "https://trytry.net/",
+        "logo": "https://trytry.net/og-image.png",
+        "email": "ted@trytry.net",
+        "foundingDate": "2026",
+        "founder": {
+          "@type": "Person",
+          "name": "Ted Chen",
+          "url": "https://www.linkedin.com/in/tedinroc"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hualien",
+          "addressCountry": "TW"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://trytry.net/#website",
+        "url": "https://trytry.net/",
+        "name": "TryTry",
+        "publisher": { "@id": "https://trytry.net/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://trytry.net/#product",
+        "name": "TryTry Edge Policy Firewall",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, Cloud, Cloudflare Workers",
+        "url": "https://trytry.net/console",
+        "codeRepository": "https://github.com/tedinroc/trytry-edge-gate",
+        "publisher": { "@id": "https://trytry.net/#organization" },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Developer Sandbox",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Team Cloud",
+            "price": "49",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="TryTry Home">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>TryTry</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/docs">Docs</a>
+        <a href="/changelog">Changelog</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/docs" class="btn btn-ghost">API Docs</a>
+        <a href="/console" class="btn btn-primary">Open Console</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Edge Policy Firewall for AI Agents &amp; MCP · Founded 2026</span>
+          </div>
+          <h1>Try every AI agent action in an edge gate before it touches production.</h1>
+          <p class="lead">
+            TryTry sits between autonomous AI agents and Model Context Protocol (MCP) tools. Evaluate every tool invocation deterministically on Cloudflare Workers, pause destructive actions for human approval, and verify every decision with a SHA-256 audit receipt.
+          </p>
+          <div class="hero-cta">
+            <a href="/console" class="btn btn-primary btn-lg">Launch Live Console</a>
+            <a href="/docs" class="btn btn-outline btn-lg">Explore Live API &amp; MCP</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Edge Runtime</dt>
+              <dd>Cloudflare Workers</dd>
+            </div>
+            <div>
+              <dt>Protocol</dt>
+              <dd>REST + MCP 2025-03</dd>
+            </div>
+            <div>
+              <dt>Audit Proof</dt>
+              <dd>WebCrypto SHA-256</dd>
+            </div>
+            <div>
+              <dt>Custody Model</dt>
+              <dd>Zero Secret Storage</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="panel" aria-label="Live Production Endpoint Preview">
+          <div class="panel-header">
+            <span class="mono">POST https://trytry.net/api/v1/evaluate</span>
+            <span id="edge-health-badge" class="badge badge-ok">LIVE EDGE</span>
+          </div>
+          <pre class="code-block"><code><span class="c-muted"># Try this live request against our edge Worker</span>
+curl -sS https://trytry.net/api/v1/evaluate \
+  -H "content-type: application/json" \
+  -d '{
+    "tool": "delete_customer_records",
+    "actor": "agent:ops-cleanup",
+    "policy_pack": "strict-b2b",
+    "arguments": { "table": "production_invoices" }
+  }'
+
+<span class="c-muted"># Real JSON response from Cloudflare Workers:</span>
+{
+  <span class="c-str">"decision"</span>: <span class="c-warn">"REQUIRE_APPROVAL"</span>,
+  <span class="c-str">"approval_ticket_id"</span>: <span class="c-str">"apr_9c4e18f2b01a"</span>,
+  <span class="c-str">"receipt"</span>: {
+    <span class="c-str">"schema"</span>: <span class="c-str">"trytry.receipt.v1"</span>,
+    <span class="c-str">"receipt_sha256"</span>: <span class="c-ok">"sha256_verified_hash"</span>
+  }
+}</code></pre>
+          <div class="panel-footer">
+            <span class="mono">Live REST &amp; Streamable HTTP MCP</span>
+            <a href="/console" class="text-link">Run in Console →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Core Capabilities</span>
+          <h2>Deterministic guardrails that LLMs cannot talk their way around</h2>
+          <p>Prompt instructions fail under indirect injection. TryTry enforces explicit, deterministic policy rules outside the model context window at the network edge.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Secret &amp; Prompt-Injection Blocking</h3>
+            <p>Inspects structured tool names and canonicalized arguments before execution. Automatically blocks <code>.env</code> reads, SSH keys, API token patterns, and embedded instruction overrides with rule IDs <code>RULE-SEC-001</code> and <code>RULE-INJ-002</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Human-in-the-Loop Approval Gate</h3>
+            <p>High-impact mutations—such as database drops, bulk deletions, credential rotations, or unapproved external egress—return <code>REQUIRE_APPROVAL</code> with an approval ticket that operators can countersign with <code>APPROVE</code> or <code>VETO</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Tamper-Evident SHA-256 Receipts</h3>
+            <p>Every policy evaluation and operator countersignature is hashed deterministically using WebCrypto <code>SHA-256</code>. Any downstream system or auditor can re-verify integrity via <code>POST /api/v1/receipts/verify</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Native Streamable HTTP MCP Endpoint</h3>
+            <p>Connect Claude Desktop, Cursor, or custom agent runtimes directly to <code>https://trytry.net/api/v1/mcp</code> using JSON-RPC 2.0 (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>) or inspect server capabilities via <code>GET /api/v1/mcp</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Cloudflare-Native Stack</span>
+          <h2>Built directly on Cloudflare Workers &amp; Pages</h2>
+          <p>TryTry runs zero-cold-start deterministic evaluation at the edge today, designed to scale multi-tenant policy storage and audit retention across Cloudflare's developer platform.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="kicker">01 · Edge Evaluation</span>
+            <h3>Workers Policy Engine</h3>
+            <p>Stateless Cloudflare Workers inspect JSON tool payloads and MCP frames in single-digit milliseconds at the closest Cloudflare data center, with strict CORS, HSTS, and zero secret persistence.</p>
+          </div>
+          <div class="card">
+            <span class="kicker">02 · Operator Console</span>
+            <h3>Cloudflare Pages &amp; Strict CSP</h3>
+            <p>Our interactive console and API documentation deploy atomically on Cloudflare Pages with enforced Content Security Policy (<code>script-src 'self'</code>), Permissions Policy, and zero third-party ad trackers.</p>
+          </div>
+          <div class="card">
+            <span class="kicker">03 · Team Scale-Out</span>
+            <h3>Durable Objects, D1 &amp; R2</h3>
+            <p>Team and Enterprise workspaces pair edge evaluation with Durable Objects approval queues, D1 immutable receipt indexes, Queues webhook delivery, and R2 long-term compliance archives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Pricing</span>
+          <h2>Start testing in seconds, upgrade when your agents go live</h2>
+          <p>Self-serve sandbox workspaces are live in the console today. Team and Enterprise plans add persistent policy registries, multi-operator approval workflows, and compliance exports.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card price-card">
+            <h3>Developer Sandbox</h3>
+            <p class="price"><span class="amount">$0</span><span class="period">/ month</span></p>
+            <p>For engineers testing MCP policy rules and cryptographic receipt verification.</p>
+            <ul class="feature-list">
+              <li>Instant self-serve sandbox API key</li>
+              <li>Live REST &amp; MCP evaluation endpoints</li>
+              <li>3 built-in deterministic policy packs</li>
+              <li>Interactive console &amp; receipt verifier</li>
+            </ul>
+            <a href="/console" class="btn btn-outline btn-full">Create Sandbox Workspace</a>
+          </div>
+
+          <div class="card price-card price-featured">
+            <div class="featured-badge">Recommended</div>
+            <h3>Team Cloud</h3>
+            <p class="price"><span class="amount">$49</span><span class="period">/ seat / month</span></p>
+            <p>For engineering and security teams governing production AI agent fleets.</p>
+            <ul class="feature-list">
+              <li>Custom JSON policy rules &amp; domain allowlists</li>
+              <li>Multi-operator Slack &amp; webhook approval queue</li>
+              <li>90-day searchable audit receipt ledger</li>
+              <li>Role-based workspace access &amp; email support</li>
+            </ul>
+            <a href="/console" class="btn btn-primary btn-full">Start Team Onboarding</a>
+          </div>
+
+          <div class="card price-card">
+            <h3>Enterprise</h3>
+            <p class="price"><span class="amount">Custom</span><span class="period">/ annual</span></p>
+            <p>For regulated teams requiring dedicated edge isolation and custom compliance SLAs.</p>
+            <ul class="feature-list">
+              <li>Dedicated Cloudflare Worker isolate &amp; custom domain</li>
+              <li>SSO/SAML operator authentication</li>
+              <li>365-day signed R2 compliance export archive</li>
+              <li>Dedicated security architecture onboarding</li>
+            </ul>
+            <a href="mailto:ted@trytry.net?subject=TryTry%20Enterprise%20Plan" class="btn btn-outline btn-full">Contact Sales (ted@trytry.net)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="company" class="section section-alt">
+      <div class="container grid-2">
+        <div>
+          <span class="kicker">About TryTry</span>
+          <h2>Built in Taiwan for teams shipping autonomous software safely</h2>
+          <p class="lead">
+            Founded in 2026 in Hualien, Taiwan by engineer Ted Chen, TryTry builds deterministic verification and policy-enforcement software for the AI agent ecosystem. Our mission is simple: keep humans in verifiable, cryptographic control of every high-impact action an AI agent attempts.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Company &amp; Support Contact</h3>
+          <dl class="contact-list">
+            <div><dt>Company</dt><dd>TryTry</dd></div>
+            <div><dt>Founded</dt><dd>2026 · Hualien, Taiwan</dd></div>
+            <div><dt>Founder</dt><dd>Ted Chen</dd></div>
+            <div><dt>Business Email</dt><dd><a href="mailto:ted@trytry.net">ted@trytry.net</a></dd></div>
+            <div><dt>Open-Core Source</dt><dd><a href="https://github.com/tedinroc/trytry-edge-gate" target="_blank" rel="noopener noreferrer">github.com/tedinroc/trytry-edge-gate</a></dd></div>
+            <div><dt>Live API Health</dt><dd><a href="/api/v1/health">/api/v1/health</a></dd></div>
+            <div><dt>MCP Discovery</dt><dd><a href="/api/v1/mcp">/api/v1/mcp</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>© 2026 TryTry. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/console">Console</a>
+        <a href="/docs">Docs</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/.well-known/security.txt">Security</a>
+        <a href="mailto:ted@trytry.net">ted@trytry.net</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/app.js?v=2" defer></script>
+</body>
+</html>

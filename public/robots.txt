@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trytry.net/sitemap.xml
