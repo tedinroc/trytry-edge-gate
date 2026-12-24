@@ -9,7 +9,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:title" content="Changelog — TryTry" />
+  <meta property="og:description" content="Engineering releases for TryTry Edge Policy Firewall, HMAC-SHA256 receipts, and Cloudflare Workers KV persistence." />
+  <meta property="og:url" content="https://trytry.net/changelog" />
   <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -45,23 +48,22 @@
   <main class="section">
     <div class="container prose">
       <div class="card">
-        <span class="badge badge-ok">v1.1.0 · December 24, 2026</span>
-        <h2>Edge Policy Console, Receipt Verifier &amp; Self-Serve Sandbox Workspaces</h2>
+        <span class="badge badge-ok">v1.2.0 · December 24, 2026</span>
+        <h2>Keyed HMAC-SHA256 Receipts, KV Persistence &amp; Security Hardening</h2>
         <ul>
-          <li>Deployed live Cloudflare Workers API endpoints at <code>https://trytry.net/api/v1/*</code> and <code>https://api.trytry.net/v1/*</code>.</li>
-          <li>Launched interactive <a href="/console">Policy &amp; Approval Console</a> with preset scenarios, human operator <code>APPROVE</code> / <code>VETO</code> countersigning, and SHA-256 tamper simulation.</li>
-          <li>Added <code>GET</code> capability discovery and JSON-RPC 2.0 <code>POST</code> handling on <code>/api/v1/mcp</code> (MCP protocol <code>2025-03-26</code>).</li>
-          <li>Launched instant Developer Sandbox workspace provisioning via <code>POST /api/v1/workspaces</code>.</li>
-          <li>Enforced strict Content Security Policy (<code>script-src 'self'</code>), Permissions-Policy, HSTS, and DMARC/SPF/DKIM domain authentication.</li>
+          <li>Upgraded audit receipts (<code>trytry.receipt.v2</code>) from unkeyed digests to server-signed WebCrypto <code>HMAC-SHA256</code> signatures covering <code>receipt_id</code> and operator countersignatures, blocking offline forgery.</li>
+          <li>Added Cloudflare Workers KV persistence for provisioned sandbox workspaces, <code>X-TryTry-Key</code> authentication (returning <code>401</code> on invalid keys), and <code>GET /api/v1/approvals/:id</code> ticket state lookups.</li>
+          <li>Hardened policy engine against domain-prefix egress spoofing (strict URL hostname parsing), non-object argument payloads (<code>400</code>), unknown policy packs (<code>400</code>), and hard <code>BLOCK</code> override attempts (<code>409 Conflict</code>).</li>
+          <li>Enforced HTTPS on all API routes (<code>301</code> on GET/HEAD, <code>426 Upgrade Required</code> on plaintext POST) plus <code>HEAD</code> support and strict API CSP headers.</li>
         </ul>
       </div>
 
       <div class="card mt-22">
-        <span class="badge badge-info">v1.0.0 · November 2026</span>
-        <h2>Deterministic Policy Engine Core &amp; Rule Packs</h2>
+        <span class="badge badge-info">v1.1.0 · December 24, 2026</span>
+        <h2>Initial Public Launch — Cloudflare Workers Edge Firewall &amp; MCP Server</h2>
         <ul>
-          <li>Implemented deterministic pattern detection for secret/credential exfiltration (<code>RULE-SEC-001</code>), prompt-injection overrides (<code>RULE-INJ-002</code>), destructive mutations (<code>RULE-ACT-003</code>), and unapproved external egress (<code>RULE-EGR-004</code>).</li>
-          <li>Added canonical JSON serialization and WebCrypto SHA-256 receipt schema (<code>trytry.receipt.v1</code>) with reproducible Node test coverage.</li>
+          <li>Published open-core Cloudflare Workers runtime (<code>trytry-edge-gate</code>) with deterministic secret, prompt-injection, destructive-mutation, and egress rule packs.</li>
+          <li>Deployed live interactive <a href="/console">Policy &amp; Approval Console</a> and Streamable HTTP MCP server (<code>/api/v1/mcp</code>, protocol <code>2025-03-26</code>) on <code>https://trytry.net</code> and <code>https://api.trytry.net</code>.</li>
         </ul>
       </div>
     </div>

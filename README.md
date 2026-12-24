@@ -18,7 +18,8 @@ Instead of relying on prompt-level instructions that can be bypassed by indirect
 
 - **Secret & Prompt-Injection Blocking (`RULE-SEC-001`, `RULE-INJ-002`)** — Blocks `.env` reads, private keys, API token patterns, and embedded instruction overrides before tool execution.
 - **Human-in-the-Loop Approval Gate (`RULE-ACT-003`, `RULE-EGR-004`)** — Pauses destructive deletions, schema drops, credential rotations, financial transfers, and unapproved external egress for explicit operator `APPROVE` / `VETO` countersigning.
-- **Tamper-Evident WebCrypto SHA-256 Receipts (`trytry.receipt.v1`)** — Every policy verdict and operator countersignature generates a deterministic SHA-256 receipt verifiable via `POST /api/v1/receipts/verify`.
+- **Tamper-Evident WebCrypto HMAC-SHA256 Receipts (`trytry.receipt.v2`)** — Every policy verdict and operator countersignature is signed with server-held HMAC-SHA256 keys (preventing offline forgery) and verifiable via `POST /api/v1/receipts/verify`.
+- **Cloudflare Workers KV Persistence** — Sandbox workspaces (`POST /api/v1/workspaces`), `X-TryTry-Key` validation, and pending/decided approval tickets (`GET /api/v1/approvals/:id`) persist at the edge in Cloudflare KV (`TRYTRY_STORE`).
 - **Native Streamable HTTP MCP Server (`2025-03-26`)** — Exposes `trytry_evaluate_tool_call`, `trytry_verify_receipt`, and `trytry_list_policies` over JSON-RPC 2.0 `POST /api/v1/mcp`, plus human/crawler discovery over `GET /api/v1/mcp`.
 
 ---

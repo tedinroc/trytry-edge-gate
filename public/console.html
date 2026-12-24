@@ -9,7 +9,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:title" content="Live Policy Console — TryTry" />
+  <meta property="og:description" content="Interactive TryTry edge policy evaluator, human approval countersigning console, HMAC-SHA256 receipt verifier, and KV-backed sandbox workspace provisioning." />
+  <meta property="og:url" content="https://trytry.net/console" />
   <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -39,7 +42,7 @@
     <div class="container">
       <span class="kicker">Interactive Edge Workbench</span>
       <h1>TryTry Policy &amp; Approval Console</h1>
-      <p>Every action below executes live against our Cloudflare Workers edge API at <code>https://trytry.net/api/v1/*</code> with real WebCrypto SHA-256 audit receipts.</p>
+      <p>Every action below executes live against our Cloudflare Workers edge API at <code>https://trytry.net/api/v1/*</code> with server-signed HMAC-SHA256 audit receipts and Cloudflare KV ticket persistence.</p>
     </div>
   </section>
 
@@ -118,7 +121,7 @@
             <div class="action-row">
               <button id="btn-approve" type="button" class="btn btn-primary">Approve &amp; Countersign</button>
               <button id="btn-veto" type="button" class="btn btn-danger">Veto Action</button>
-              <button id="btn-verify" type="button" class="btn btn-outline">Verify SHA-256</button>
+              <button id="btn-verify" type="button" class="btn btn-outline">Verify HMAC-SHA256</button>
               <button id="btn-tamper" type="button" class="btn btn-ghost">Simulate Tamper</button>
             </div>
           </div>
@@ -189,6 +192,6 @@
       </div>
     </div>
   </footer>
-  <script src="/app.js?v=2" defer></script>
+  <script src="/app.js?v=3" defer></script>
 </body>
 </html>

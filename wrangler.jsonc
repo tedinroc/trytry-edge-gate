@@ -5,5 +5,11 @@
   "compatibility_date": "2026-12-24",
   "observability": {
     "enabled": true
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "TRYTRY_STORE",
+      "id": "e595bf9adacd408c875791ba6f5044e5"
+    }
+  ]
 }

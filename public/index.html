@@ -130,7 +130,7 @@
             </div>
             <div>
               <dt>Audit Proof</dt>
-              <dd>WebCrypto SHA-256</dd>
+              <dd>HMAC-SHA256</dd>
             </div>
             <div>
               <dt>Custody Model</dt>
@@ -159,8 +159,9 @@ curl -sS https://trytry.net/api/v1/evaluate \
   <span class="c-str">"decision"</span>: <span class="c-warn">"REQUIRE_APPROVAL"</span>,
   <span class="c-str">"approval_ticket_id"</span>: <span class="c-str">"apr_9c4e18f2b01a"</span>,
   <span class="c-str">"receipt"</span>: {
-    <span class="c-str">"schema"</span>: <span class="c-str">"trytry.receipt.v1"</span>,
-    <span class="c-str">"receipt_sha256"</span>: <span class="c-ok">"sha256_verified_hash"</span>
+    <span class="c-str">"schema"</span>: <span class="c-str">"trytry.receipt.v2"</span>,
+    <span class="c-str">"signature_alg"</span>: <span class="c-str">"HMAC-SHA256"</span>,
+    <span class="c-str">"receipt_hmac_sha256"</span>: <span class="c-ok">"7c9a4e1f8b3d20e6...f4a19d"</span>
   }
 }</code></pre>
           <div class="panel-footer">
@@ -189,8 +190,8 @@ curl -sS https://trytry.net/api/v1/evaluate \
             <p>High-impact mutations—such as database drops, bulk deletions, credential rotations, or unapproved external egress—return <code>REQUIRE_APPROVAL</code> with an approval ticket that operators can countersign with <code>APPROVE</code> or <code>VETO</code>.</p>
           </article>
           <article class="card">
-            <h3>Tamper-Evident SHA-256 Receipts</h3>
-            <p>Every policy evaluation and operator countersignature is hashed deterministically using WebCrypto <code>SHA-256</code>. Any downstream system or auditor can re-verify integrity via <code>POST /api/v1/receipts/verify</code>.</p>
+            <h3>Tamper-Evident HMAC-SHA256 Receipts</h3>
+            <p>Every policy evaluation and operator countersignature is signed with server-held WebCrypto <code>HMAC-SHA256</code> keys (preventing offline forgery). Any downstream system or auditor can re-verify integrity via <code>POST /api/v1/receipts/verify</code>.</p>
           </article>
           <article class="card">
             <h3>Native Streamable HTTP MCP Endpoint</h3>
@@ -247,7 +248,7 @@ curl -sS https://trytry.net/api/v1/evaluate \
               <li>3 built-in deterministic policy packs</li>
               <li>Interactive console &amp; receipt verifier</li>
             </ul>
-            <a href="/console" class="btn btn-outline btn-full">Create Sandbox Workspace</a>
+            <a href="/console#workspace" class="btn btn-outline btn-full">Create Sandbox Workspace</a>
           </div>
 
           <div class="card price-card price-featured">
@@ -261,7 +262,7 @@ curl -sS https://trytry.net/api/v1/evaluate \
               <li>90-day searchable audit receipt ledger</li>
               <li>Role-based workspace access &amp; email support</li>
             </ul>
-            <a href="/console" class="btn btn-primary btn-full">Start Team Onboarding</a>
+            <a href="/console#workspace" class="btn btn-primary btn-full">Start Team Onboarding</a>
           </div>
 
           <div class="card price-card">
@@ -322,6 +323,6 @@ curl -sS https://trytry.net/api/v1/evaluate \
       </div>
     </div>
   </footer>
-  <script src="/app.js?v=2" defer></script>
+  <script src="/app.js?v=3" defer></script>
 </body>
 </html>

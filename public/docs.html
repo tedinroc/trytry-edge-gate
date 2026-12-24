@@ -9,7 +9,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta property="og:title" content="API &amp; MCP Documentation — TryTry" />
+  <meta property="og:description" content="Complete REST API and Streamable HTTP MCP documentation for TryTry Edge Policy Firewall on Cloudflare Workers." />
+  <meta property="og:url" content="https://trytry.net/docs" />
   <meta property="og:image" content="https://trytry.net/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -44,18 +47,19 @@
 
   <main class="section">
     <div class="container prose">
-      <h2>1. Edge Health &amp; Telemetry</h2>
-      <p>Check service health, version, and responding Cloudflare edge data center (<code>edge_colo</code>).</p>
+      <h2>1. Edge Health &amp; Policy Packs</h2>
+      <p>Check service health, active Cloudflare Workers KV binding status, and available policy packs (<code>strict-b2b</code>, <code>standard-saas</code>, <code>readonly-audit</code>). All <code>GET</code> endpoints also support <code>HEAD</code> for uptime monitors.</p>
       <div class="endpoint-box">
         <div class="panel-header">
-          <span class="mono">GET https://trytry.net/api/v1/health</span>
+          <span class="mono">GET / HEAD https://trytry.net/api/v1/health &amp; /policies</span>
           <span class="badge badge-ok">200 OK</span>
         </div>
-        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/health</code></pre>
+        <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/health
+curl -sS https://trytry.net/api/v1/policies</code></pre>
       </div>
 
       <h2>2. Evaluate an AI Agent Tool Call</h2>
-      <p>Evaluates a proposed tool invocation against a deterministic policy pack (<code>strict-b2b</code>, <code>standard-saas</code>, or <code>readonly-audit</code>) and returns <code>ALLOW</code>, <code>BLOCK</code>, or <code>REQUIRE_APPROVAL</code> alongside a canonical SHA-256 receipt.</p>
+      <p>Evaluates a proposed tool invocation against a deterministic policy pack and returns <code>ALLOW</code>, <code>BLOCK</code>, or <code>REQUIRE_APPROVAL</code> alongside a server-signed <code>HMAC-SHA256</code> receipt (<code>trytry.receipt.v2</code>). Pass an optional <code>X-TryTry-Key</code> header provisioned via <code>POST /api/v1/workspaces</code> to scope evaluations to your workspace (unrecognized keys return <code>401 Unauthorized</code>).</p>
       <div class="endpoint-box">
         <div class="panel-header">
           <span class="mono">POST https://trytry.net/api/v1/evaluate</span>
@@ -63,6 +67,7 @@
         </div>
         <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/evaluate \
   -H "content-type: application/json" \
+  -H "X-TryTry-Key: &lt;optional-sandbox-key&gt;" \
   -d '{
     "tool": "read_file",
     "actor": "agent:support-bot",
@@ -71,11 +76,11 @@
   }'</code></pre>
       </div>
 
-      <h2>3. Human Operator Countersigning</h2>
-      <p>Countersign a paused <code>REQUIRE_APPROVAL</code> receipt with <code>APPROVE</code> or <code>VETO</code>, producing a cryptographically linked human decision record.</p>
+      <h2>3. Human Operator Countersigning &amp; Ticket Lookup</h2>
+      <p>Countersign a paused <code>REQUIRE_APPROVAL</code> receipt with <code>APPROVE</code> or <code>VETO</code> (hard <code>BLOCK</code> verdicts return <code>409 Conflict</code> and cannot be overridden), and query persisted approval ticket status from Cloudflare KV via <code>GET /api/v1/approvals/:id</code>.</p>
       <div class="endpoint-box">
         <div class="panel-header">
-          <span class="mono">POST https://trytry.net/api/v1/approvals/decide</span>
+          <span class="mono">POST /api/v1/approvals/decide &amp; GET /api/v1/approvals/:id</span>
           <span class="badge badge-ok">200 OK</span>
         </div>
         <pre class="code-block"><code>curl -sS https://trytry.net/api/v1/approvals/decide \
@@ -85,7 +90,9 @@
     "action": "VETO",
     "reviewer": "ops@company.com",
     "reason": "Blocked during production freeze."
-  }'</code></pre>
+  }'
+
+curl -sS https://trytry.net/api/v1/approvals/apr_1234567890abcd</code></pre>
       </div>
 
       <h2>4. Verify Receipt Integrity</h2>

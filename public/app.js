@@ -28,6 +28,7 @@
 
   let latestEval = null;
   let activeReceipt = null;
+  let activeApiKey = "";
 
   function setBadge(el, decision) {
     if (!el) return;
@@ -44,10 +45,10 @@
     el.textContent = decision;
   }
 
-  async function postJson(url, body) {
+  async function postJson(url, body, extraHeaders = {}) {
     const res = await fetch(url, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", ...extraHeaders },
       body: JSON.stringify(body),
     });
     const data = await res.json();
@@ -67,16 +68,20 @@
       .catch(() => {});
   }
 
-  // Tabs on /console
+  // Tabs on /console (with #workspace / #approvals hash support)
   const tabButtons = document.querySelectorAll("[data-tab]");
   const tabPanels = document.querySelectorAll("[data-panel]");
+  function activateTab(target) {
+    tabButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === target));
+    tabPanels.forEach((p) => p.classList.toggle("active", p.getAttribute("data-panel") === target));
+  }
   tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-tab");
-      tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
-      tabPanels.forEach((p) => p.classList.toggle("active", p.getAttribute("data-panel") === target));
-    });
+    btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab")));
   });
+  const initialHash = window.location.hash.replace(/^#/, "");
+  if (["evaluate", "approvals", "workspace"].includes(initialHash)) {
+    activateTab(initialHash);
+  }
 
   // Console Policy Evaluator
   const toolInput = document.getElementById("eval-tool");
@@ -99,9 +104,7 @@
   }
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      loadPreset(btn.getAttribute("data-preset"));
-    });
+    btn.addEventListener("click", () => loadPreset(btn.getAttribute("data-preset")));
   });
 
   async function runEvaluation() {
@@ -117,12 +120,17 @@
 
     setBadge(evalBadge, "RUNNING...");
     try {
-      const { status, data } = await postJson("/api/v1/evaluate", {
-        tool: toolInput.value.trim(),
-        actor: actorInput.value.trim(),
-        policy_pack: packSelect.value,
-        arguments: parsedArgs,
-      });
+      const extraHeaders = activeApiKey ? { "X-TryTry-Key": activeApiKey } : {};
+      const { status, data } = await postJson(
+        "/api/v1/evaluate",
+        {
+          tool: toolInput.value.trim(),
+          actor: actorInput.value.trim(),
+          policy_pack: packSelect.value,
+          arguments: parsedArgs,
+        },
+        extraHeaders
+      );
       latestEval = data;
       if (data.receipt) {
         activeReceipt = data.receipt;
@@ -131,9 +139,10 @@
       }
       setBadge(evalBadge, status === 200 ? data.decision : "ERROR");
       if (evalMeta) {
-        evalMeta.textContent = status === 200
-          ? `HTTP ${status} · ${data.latency_ms}ms · Edge ${data.receipt?.edge_colo || "CF"} · ${data.receipt?.receipt_id || ""}`
-          : `HTTP ${status}`;
+        evalMeta.textContent =
+          status === 200
+            ? `HTTP ${status} · ${data.latency_ms}ms · Edge ${data.receipt?.edge_colo || "CF"} · ${data.receipt?.receipt_id || ""}`
+            : `HTTP ${status}`;
       }
       evalOut.textContent = JSON.stringify(data, null, 2);
     } catch (err) {
@@ -148,10 +157,7 @@
   }
 
   if (sendToApproveBtn) {
-    sendToApproveBtn.addEventListener("click", () => {
-      const targetBtn = document.querySelector('[data-tab="approvals"]');
-      if (targetBtn) targetBtn.click();
-    });
+    sendToApproveBtn.addEventListener("click", () => activateTab("approvals"));
   }
 
   // Approvals & Cryptographic Verification
@@ -226,6 +232,9 @@
           work_email: email,
           policy_pack: pack,
         });
+        if (status === 201 && data.sandbox_api_key) {
+          activeApiKey = data.sandbox_api_key;
+        }
         setBadge(wsBadge, status === 201 ? "CREATED" : "ERROR");
         wsOut.textContent = JSON.stringify(data, null, 2);
       } catch (err) {
